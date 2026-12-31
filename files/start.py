@@ -4,9 +4,9 @@ import sys
 
 if __name__ == "__main__":
     # Set address
-    if "ADDRESS" in os.environ:
+    if "RPI_ADDRESS" in os.environ:
         # Get the vars
-        address = os.environ["ADDRESS"]
+        address = os.environ["RPI_ADDRESS"]
         device = os.environ["DEVICE"]
 
         # Parse and reverse MAC address

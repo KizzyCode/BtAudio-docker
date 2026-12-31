@@ -3,10 +3,10 @@ services:
     build: ./
     privileged: true
     network_mode: host
-    # Required to keep persistent pairing state
+    # Required to keep persistent pairing state on the RPi
     #volumes:
     #  - /var/containers/btaudio:/var/lib/bluetooth:rw
     # Set the bluetooth MAC address on startup
     #environment:
     #  DEVICE: "hci0"
-    #  ADDRESS: "DC:A6:32:B5:20:17"
+    #  RPI_ADDRESS: "DC:A6:32:B5:20:17"

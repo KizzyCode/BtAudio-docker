@@ -1,8 +1,13 @@
-FROM alpine:latest
+FROM debian:stable-slim
 
-RUN apk add --no-cache alsa-utils bluez bluez-alsa bluez-alsa-utils bluez-deprecated python3 supervisor 
+ENV APT_PACKAGES alsa-utils bluez bluez-alsa-utils python3 supervisor
+ENV DEBIAN_FRONTEND noninteractive
+RUN apt-get update \
+    && apt-get upgrade --yes \
+    && apt-get install --yes --no-install-recommends ${APT_PACKAGES} \
+    && apt-get clean
 
-RUN adduser -S -H -D -u 1000 -G messagebus -s /sbin/nologin bluealsa
+RUN adduser --system --no-create-home --uid 10000 --ingroup messagebus --shell /usr/sbin/nologin bluealsa
 RUN mkdir -p /var/run/dbus \
     && chown messagebus:messagebus /var/run/dbus
 

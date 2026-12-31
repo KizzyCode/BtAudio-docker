@@ -1,2 +1,9 @@
 # Ignore .DS_Store
 .DS_Store
+
+# Ignore example files
+example/*
+!example/.gitkeep
+
+# Ignore some vscode files
+.devcontainer

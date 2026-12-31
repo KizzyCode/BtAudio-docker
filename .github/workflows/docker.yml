@@ -8,11 +8,11 @@ on:
 env:
   REGISTRY: ghcr.io
   DOCKERFILE: Dockerfile
-  IMAGE_TAG: kizzycode/btaudio:latest
+  IMAGE_TAG: kizzycode/btaudio:feature-migrate-to-debian
 
 jobs:
   build-and-push-image:
-    if: github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/feature/migrate-to-debian'
     timeout-minutes: 1440
     runs-on: ubuntu-latest
 
